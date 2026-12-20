@@ -8,10 +8,10 @@ services:
       - router
       - dns-server
       - target
-      - ollama
       - agent-db
       - app-db
     environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
       - LLM_BASE_URL=${LLM_BASE_URL}
       - AGENT_DB_URI=${AGENT_DB_URI}
       - APP_DB_URI=${APP_DB_URI}
@@ -30,16 +30,6 @@ services:
         ipv4_address: 192.168.10.10
       management:
         ipv4_address: 172.30.0.10
-
-  ollama:
-    image: ollama/ollama:latest
-    container_name: ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama-data:/root/.ollama
-    networks:
-      - agent-network
 
   router:
     build:
@@ -133,7 +123,6 @@ networks:
         - subnet: 172.30.0.0/24
 
 volumes:
-  ollama-data:
   agent-postgres-data:
   app-postgres-data:
   app-file-data:

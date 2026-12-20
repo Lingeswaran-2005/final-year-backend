@@ -4,6 +4,9 @@ from langchain_core.messages import BaseMessage, SystemMessage, AIMessage , Tool
 from langgraph.graph.message import add_messages
 from langchain_openai import ChatOpenAI
 from langgraph.graph import END
+from dotenv import load_dotenv
+
+
 from src.tools import TOOLS
 
 SYSTEM_PROMPT = """
@@ -31,19 +34,29 @@ class AgentState(TypedDict):
 
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(
-    model="local-model",
-    base_url=os.getenv("LLM_BASE_URL"),
-    api_key="local-key",
+# llm = ChatOpenAI(
+#     model="local-model",
+#     base_url=os.getenv("LLM_BASE_URL"),
+#     api_key="local-key",
+#     temperature=0,
+#     streaming=False,
+#     timeout=120,
+#     max_retries=2,
+#     extra_body={
+#         "chat_template_kwargs":{
+#             "enable_thinking" : False
+#         }
+#     }
+# )
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.5-flash-lite",
+    google_api_key=os.getenv("GEMINI_API_KEY"),
     temperature=0,
-    streaming=False,
     timeout=120,
     max_retries=2,
-    extra_body={
-        "chat_template_kwargs":{
-            "enable_thinking" : False
-        }
-    }
 )
 
 llm_with_tools = llm.bind_tools(TOOLS)
